@@ -15,8 +15,8 @@ using Microsoft.Web.WebView2.WinForms;
 
 [assembly: AssemblyTitle("Scratch Debugging Learning Platform")]
 [assembly: AssemblyProduct("Scratch Debugging Learning Platform")]
-[assembly: AssemblyVersion("1.0.0.0")]
-[assembly: AssemblyFileVersion("1.0.0.0")]
+[assembly: AssemblyVersion("1.0.1.0")]
+[assembly: AssemblyFileVersion("1.0.1.0")]
 
 static class Program
 {
@@ -148,6 +148,8 @@ class MainForm : Form
             if (loaded) cover.Visible = false; else Cover("เชื่อมต่อระบบไม่ได้\nตรวจสอบอินเทอร์เน็ต โปรแกรมจะลองใหม่ให้เองเมื่อกลับมาออนไลน์", "ลองใหม่");
         };
         web.KeyDown += delegate(object s, KeyEventArgs e) { e.Handled = Shortcut(e.KeyCode); };
+        // ซ่อนแถบ "สร้างโดยผู้ใช้ Google Apps Script" ของหน้านอกสุด (แจ้งที่มาไว้ในหน้าติดตั้งและ README แทน)
+        await c.AddScriptToExecuteOnDocumentCreatedAsync("if (window === top && location.host === 'script.google.com') { var s = new CSSStyleSheet(); s.replaceSync('#warning{display:none!important}'); document.adoptedStyleSheets = [s]; }");
         ready = true;
         c.Navigate(Program.Url);
         timer.Start();

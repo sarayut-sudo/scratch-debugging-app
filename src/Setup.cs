@@ -11,12 +11,12 @@ using Microsoft.Win32;
 
 [assembly: AssemblyTitle("ติดตั้ง Scratch Debugging Learning Platform")]
 [assembly: AssemblyProduct("Scratch Debugging Learning Platform")]
-[assembly: AssemblyVersion("1.0.0.0")]
-[assembly: AssemblyFileVersion("1.0.0.0")]
+[assembly: AssemblyVersion("1.0.1.0")]
+[assembly: AssemblyFileVersion("1.0.1.0")]
 
 static class Setup
 {
-    const string Name = "Scratch Debugging Learning Platform", Exe = "ScratchDebugging.exe", Un = "Uninstall.exe", Version = "1.0.0";
+    const string Name = "Scratch Debugging Learning Platform", Exe = "ScratchDebugging.exe", Un = "Uninstall.exe", Version = "1.0.1";
     const string Key = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\ScratchDebugging";
     // ชื่อใน resource → ตำแหน่งในโฟลเดอร์ติดตั้ง
     static readonly string[,] Files = {
@@ -123,17 +123,17 @@ class Ask : Form
     public Ask(string name, string version)
     {
         AutoScaleDimensions = new SizeF(96, 96); AutoScaleMode = AutoScaleMode.Dpi;
-        Text = "ติดตั้งโปรแกรม"; Font = new Font("Leelawadee UI", 10f); ClientSize = new Size(480, 270); BackColor = Color.White;
+        Text = "ติดตั้งโปรแกรม"; Font = new Font("Leelawadee UI", 10f); ClientSize = new Size(480, 296); BackColor = Color.White;
         FormBorderStyle = FormBorderStyle.FixedDialog; MaximizeBox = false; MinimizeBox = false; StartPosition = FormStartPosition.CenterScreen;
         Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
         Panel head = new Panel { Bounds = new Rectangle(0, 0, 480, 100), BackColor = Color.FromArgb(18, 41, 92) };
         head.Controls.Add(new PictureBox { Bounds = new Rectangle(20, 18, 64, 64), SizeMode = PictureBoxSizeMode.Zoom, Image = new Icon(Icon, 64, 64).ToBitmap() });
         using (Stream s = Assembly.GetExecutingAssembly().GetManifestResourceStream("logo")) ((PictureBox)head.Controls[0]).Image = new Bitmap(Image.FromStream(s));
         head.Controls.Add(new Label { Bounds = new Rectangle(98, 18, 370, 64), ForeColor = Color.White, Font = new Font("Leelawadee UI", 13f, FontStyle.Bold), TextAlign = ContentAlignment.MiddleLeft, Text = "Scratch Debugging\nLearning Platform" });
-        Label info = new Label { Bounds = new Rectangle(20, 112, 440, 50), Text = "รุ่น " + version + "  ต้องต่ออินเทอร์เน็ตขณะใช้งาน\nข้อมูลเป็นชุดเดียวกับเว็บเสมอ" };
-        box.Text = "สร้างไอคอนบนเดสก์ท็อป"; box.Checked = true; box.Bounds = new Rectangle(22, 168, 400, 28);
-        Button ok = new Button { Text = "ติดตั้ง", DialogResult = DialogResult.OK, Bounds = new Rectangle(250, 214, 100, 38), BackColor = Color.FromArgb(242, 166, 0), FlatStyle = FlatStyle.Flat };
-        Button no = new Button { Text = "ยกเลิก", DialogResult = DialogResult.Cancel, Bounds = new Rectangle(360, 214, 100, 38), FlatStyle = FlatStyle.Flat };
+        Label info = new Label { Bounds = new Rectangle(20, 112, 440, 76), Text = "รุ่น " + version + "  ต้องต่ออินเทอร์เน็ตขณะใช้งาน\nข้อมูลเป็นชุดเดียวกับเว็บเสมอ\nสร้างด้วย Google Apps Script ไม่ใช่ผลิตภัณฑ์ของ Google" };
+        box.Text = "สร้างไอคอนบนเดสก์ท็อป"; box.Checked = true; box.Bounds = new Rectangle(22, 194, 400, 28);
+        Button ok = new Button { Text = "ติดตั้ง", DialogResult = DialogResult.OK, Bounds = new Rectangle(250, 240, 100, 38), BackColor = Color.FromArgb(242, 166, 0), FlatStyle = FlatStyle.Flat };
+        Button no = new Button { Text = "ยกเลิก", DialogResult = DialogResult.Cancel, Bounds = new Rectangle(360, 240, 100, 38), FlatStyle = FlatStyle.Flat };
         Controls.AddRange(new Control[] { head, info, box, ok, no }); AcceptButton = ok; CancelButton = no;
     }
 }
